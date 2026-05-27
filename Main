@@ -1,0 +1,48 @@
+import requests
+import urllib3
+import json
+
+urllib3.disable_warnings()
+
+# ==========================================
+# FortiGate Info
+# ==========================================
+
+FORTIGATE_IP = "LOGIN IP AND PORT"
+
+API_TOKEN = "API"
+
+# ==========================================
+# Headers
+# ==========================================
+
+headers = {
+    "Authorization": f"Bearer {API_TOKEN}"
+}
+
+# ==========================================
+# API URL
+# ==========================================
+
+url = f"https://{FORTIGATE_IP}/api/v2/monitor/system/status"
+
+# ==========================================
+# Request
+# ==========================================
+
+response = requests.get(
+    url,
+    headers=headers,
+    verify=False
+)
+
+# ==========================================
+# Result
+# ==========================================
+
+print("Status Code:", response.status_code)
+
+try:
+    print(json.dumps(response.json(), indent=4))
+except:
+    print(response.text)
